@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KINETIK // Creative &amp; Broadcast Engineering Lab</title>
+    <!-- Font SCBD / Tech Corporate: Plus Jakarta Sans & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #06070A;
+            --card: #0F1117;
+            --card-hover: #151821;
+            --border: rgba(255, 255, 255, 0.08);
+            --border-focus: rgba(0, 229, 153, 0.4);
+            --accent: #00E599; /* Cyber Mint - looks very expensive */
+            --accent-glow: rgba(0, 229, 153, 0.15);
+            --blue: #2E77FF;
+            --text: #F2F4F8;
+            --muted: #8A93A5;
+            --font-head: 'Space Grotesk', sans-serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: var(--font-body); }
+        body { line-height: 1.6; overflow-x: hidden; }
+
+        /* --- NAVBAR --- */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            background: rgba(6, 7, 10, 0.8); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border); padding: 18px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo { font-family: var(--font-head); font-size: 1.3rem; font-weight: 700; letter-spacing: -0.03em; color: #fff; text-decoration: none; }
+        .logo span { color: var(--accent); }
+        
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: 0.3s; }
+        .nav-links a:hover { color: var(--accent); }
+
+        .status-pill {
+            display: inline-flex; align-items: center; gap: 8px; background: rgba(0, 229, 153, 0.08);
+            border: 1px solid rgba(0, 229, 153, 0.25); padding: 6px 14px; border-radius: 100px;
+            font-size: 0.75rem; font-weight: 600; color: var(--accent); letter-spacing: 0.05em;
+        }
+        .dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 8px var(--accent); }
+
+        /* --- HERO --- */
+        .hero { padding: 150px 5% 90px; max-width: 1250px; margin: 0 auto; }
+        .hero h1 {
+            font-family: var(--font-head); font-size: clamp(2.5rem, 6vw, 4.8rem);
+            line-height: 1.05; letter-spacing: -0.04em; max-width: 1000px; margin: 24px 0;
+        }
+        .hero h1 span {
+            background: linear-gradient(135deg, #FFF 30%, var(--muted));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero p { font-size: clamp(1rem, 1.5vw, 1.2rem); color: var(--muted); max-width: 680px; font-weight: 300; margin-bottom: 40px; }
+
+        .btn-action {
+            background: var(--accent); color: #000; padding: 14px 28px; border-radius: 8px;
+            font-weight: 700; font-size: 0.9rem; text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); cursor: pointer; border: none;
+        }
+        .btn-action:hover { transform: translateY(-2px); box-shadow: 0 8px 25px var(--accent-glow); background: #26ffb1; }
+
+        /* --- TRUST BAR --- */
+        .trust-strip {
+            border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+            background: rgba(15, 17, 23, 0.4); padding: 24px 5%;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;
+        }
+        .t-box { display: flex; align-items: center; gap: 12px; font-size: 0.85rem; font-weight: 600; }
+        .t-box svg { color: var(--accent); flex-shrink: 0; }
+
+        /* --- SECTIONS --- */
+        .sec { padding: 110px 5%; max-width: 1250px; margin: 0 auto; }
+        .sec-head { margin-bottom: 60px; }
+        .tag { font-family: var(--font-head); font-size: 0.75rem; color: var(--accent); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 8px; display: block;}
+        .sec-head h2 { font-family: var(--font-head); font-size: clamp(2rem, 3.5vw, 3.2rem); letter-spacing: -0.03em; }
+
+        /* --- FILTER PORTFOLIO --- */
+        .filter-bar { display: flex; gap: 12px; margin-bottom: 40px; flex-wrap: wrap; }
+        .f-btn {
+            background: transparent; border: 1px solid var(--border); color: var(--muted);
+            padding: 8px 18px; border-radius: 100px; font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: 0.3s;
+        }
+        .f-btn.active, .f-btn:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+        .grid-porto { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 30px; }
+        .card-p { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: 0.4s; display: block; text-decoration: none; color: inherit;}
+        .card-p:hover { transform: translateY(-6px); border-color: rgba(255,255,255,0.2); }
+        .img-wrap { width: 100%; aspect-ratio: 16/10; overflow: hidden; position: relative; background: #111; }
+        .img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; filter: brightness(0.9); }
+        .card-p:hover .img-wrap img { transform: scale(1.05); filter: brightness(1); }
+        
+        .p-info { padding: 24px; }
+        .p-client { font-size: 0.75rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+        .p-info h3 { font-family: var(--font-head); font-size: 1.3rem; margin: 6px 0 10px; }
+        .p-info p { color: var(--muted); font-size: 0.9rem; }
+
+        /* --- LIVE KALKULATOR (THE KILLER FEATURE) --- */
+        .calc-panel {
+            background: var(--card); border: 1px solid var(--border); border-radius: 24px;
+            padding: 50px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center;
+        }
+        .calc-form { display: flex; flex-direction: column; gap: 24px; }
+        .c-group label { font-size: 0.8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 8px;}
+        .c-select {
+            width: 100%; background: var(--bg); border: 1px solid var(--border); color: #fff;
+            padding: 16px; border-radius: 10px; font-family: inherit; font-size: 0.95rem; cursor: pointer;
+        }
+        .c-select:focus { outline: none; border-color: var(--accent); }
+
+        .calc-result-card {
+            background: linear-gradient(145deg, #131722, #0A0C10); border: 1px solid rgba(0, 229, 153, 0.3);
+            padding: 36px; border-radius: 20px; position: relative;
+        }
+        .spek-list { margin: 24px 0; display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 20px 0;}
+        .spek-row { display: flex; justify-content: space-between; font-size: 0.9rem; }
+        .spek-row span:first-child { color: var(--muted); }
+        .spek-row span:last-child { font-weight: 600; color: #fff; }
+
+        /* --- FOOTER --- */
+        footer { border-top: 1px solid var(--border); padding: 50px 5%; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; font-size: 0.85rem; color: var(--muted); }
+
+        @media(max-width: 900px) {
+            .calc-panel { grid-template-columns: 1fr; gap: 40px; padding: 30px; }
+            .nav-links { display: none; }
+            .hero { padding-top: 120px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">KINETIK<span>//</span>LABS</a>
+        <ul class="nav-links">
+            <li><a href="#showcase">Portofolio</a></li>
+            <li><a href="#simulator">Simulator Estimasi</a></li>
+            <li><a href="#legal">Compliance</a></li>
+        </ul>
+        <div class="status-pill"><div class="dot"></div> ISO 9001 WORKFLOW</div>
+    </nav>
+
+    <section class="hero">
+        <span class="tag">PRODUCTION HOUSE &amp; VISUAL ENGINEERING</span>
+        <h1>Infrastruktur visual berpresisi tinggi untuk <span>Dominasi Pasar.</span></h1>
+        <p>Mitra produksi korporat berbasis di SCBD, Jakarta. Menghubungkan standar sinematografi layar lebar dengan sistem penayangan broadcast anti-gagal.</p>
+        <div>
+            <a href="#simulator" class="btn-action">Simulasi Budget Live ⚡</a>
+        </div>
+    </section>
+
+    <!-- THE CHEAT CODE TRUST STRIP -->
+    <div class="trust-strip" id="legal">
+        <div class="t-box">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <div><strong>PT &amp; PKP Ready</strong><br><span style="font-size:0.75rem; color:var(--muted); font-weight:400;">E-Faktur / Faktur Pajak Siap</span></div>
+        </div>
+        <div class="t-box">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+            <div><strong>Corporate NDA</strong><br><span style="font-size:0.75rem; color:var(--muted); font-weight:400;">Perlindungan Data Mutlak</span></div>
+        </div>
+        <div class="t-box">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+            <div><strong>SLA Uptime 99.9%</strong><br><span style="font-size:0.75rem; color:var(--muted); font-weight:400;">Jaminan Tanpa Putus (Live)</span></div>
+        </div>
+        <div class="t-box">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+            <div><strong>Vendor Terdaftar</strong><br><span style="font-size:0.75rem; color:var(--muted); font-weight:400;">Standar Procurement BUMN</span></div>
+        </div>
+    </div>
+
+    <!-- FILTERABLE PORTFOLIO -->
+    <section id="showcase" class="sec">
+        <div class="sec-head">
+            <span class="tag">SELECTED ENGAGEMENTS</span>
+            <h2>Studi Kasus Penayangan</h2>
+        </div>
+
+        <div class="filter-bar">
+            <button class="f-btn active" onclick="filterPorto('all', this)">Semua Sektor</button>
+            <button class="f-btn" onclick="filterPorto('corp', this)">Corporate &amp; TVC</button>
+            <button class="f-btn" onclick="filterPorto('live', this)">Live Broadcast</button>
+        </div>
+
+        <div class="grid-porto">
+            <a href="#simulator" class="card-p porto-item corp">
+                <div class="img-wrap"><img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=800&q=80" alt="Cinematography"></div>
+                <div class="p-info">
+                    <div class="p-client">PT Bank Nusantara Tbk</div>
+                    <h3>Laporan Tahunan &amp; Cinematic Profile</h3>
+                    <p>Produksi resolusi 6K dengan teknik FPV Drone di 4 menara pusat perusahaan.</p>
+                </div>
+            </a>
+
+            <a href="#simulator" class="card-p porto-item live">
+                <div class="img-wrap"><img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=80" alt="Broadcast Server"></div>
+                <div class="p-info">
+                    <div class="p-client">Indonesia Economic Forum</div>
+                    <h3>8-Cam SDI Broadcast &amp; Satellite Relay</h3>
+                    <p>Zero-latency streaming ke 12 cabang kantor negara bagian secara simultan.</p>
+                </div>
+            </a>
+
+            <a href="#simulator" class="card-p porto-item corp">
+                <div class="img-wrap"><img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80" alt="Video Editing"></div>
+                <div class="p-info">
+                    <div class="p-client">Kementerian Energi RI</div>
+                    <h3>Safety Induction &amp; Kampanye Transisi</h3>
+                    <p>Penyederhanaan materi regulasi teknis menjadi animasi 3D &amp; Live Action.</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- LIVE KALKULATOR ESTIMASI (THE FLEX) -->
+    <section id="simulator" class="sec" style="padding-top: 0;">
+        <div class="sec-head">
+            <span class="tag">TRANSPARENCY ENGINE</span>
+            <h2>Simulator Estimasi Biaya</h2>
+        </div>
+
+        <div class="calc-panel">
+            <div class="calc-form">
+                <div class="c-group">
+                    <label>01 / Pilih Kebutuhan Utama</label>
+                    <select class="c-select" id="calcType" onchange="runEngine()">
+                        <option value="profile">Video Company Profile (PT / BUMN)</option>
+                        <option value="tvc">Digital TVC / Iklan Komersial</option>
+                        <option value="live">Multi-Cam Live Streaming Event</option>
+                        <option value="reels">Corporate Social Media Retainer</option>
+                    </select>
+                </div>
+
+                <div class="c-group">
+                    <label>02 / Skala Organisasi Anda</label>
+                    <select class="c-select" id="calcScale" onchange="runEngine()">
+                        <option value="mid">Perusahaan Menengah / National Brand</option>
+                        <option value="big">Enterprise / BUMN / Multinasional</option>
+                    </select>
+                </div>
+
+                <div class="c-group">
+                    <label>03 / Standar Kamera &amp; Lensa</label>
+                    <select class="c-select" id="calcCam" onchange="runEngine()">
+                        <option value="std">Cinema Line 4K (FX6 / Komodo)</option>
+                        <option value="high">Arri Alexa / Red V-Raptor 8K (+ Grade A Lens)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- RESULT CARD -->
+            <div class="calc-result-card">
+                <span class="tag">SYSTEM ESTIMATION</span>
+                <div style="font-family: var(--font-head); font-size: 2.2rem; font-weight: 700; color: var(--accent); margin-top: 4px;" id="resPrice">Rp 35.000.000</div>
+                <p style="font-size: 0.8rem; color: var(--muted); margin-top: 4px;">*Anggaran estimasi awal (Sudah termasuk pajak &amp; lisensi)</p>
+
+                <div class="spek-list">
+                    <div class="spek-row"><span>Rekomendasi Tim:</span> <span id="resCrew">8 Personnel Crew</span></div>
+                    <div class="spek-row"><span>Durasi Shooting:</span> <span id="resDays">2 Hari Kerja</span></div>
+                    <div class="spek-row"><span>Tahap Revisi:</span> <span>3x Putaran (Online Offline)</span></div>
+                    <div class="spek-row"><span>Legalitas:</span> <span style="color:var(--accent);">Kontrak PT &amp; Faktur Pajak</span></div>
+                </div>
+
+                <a href="#" id="waLink" target="_blank" class="btn-action" style="width: 100%; justify-content: center; padding: 16px;">
+                    Lock Estimasi Ini via WhatsApp ↗
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div>&copy; 2026 KINETIK VISUAL ENGINEERING. BERBADAN HUKUM RESMI.</div>
+        <div>DISTRICT 8, SCBD, JAKARTA SELATAN.</div>
+    </footer>
+
+    <script>
+        // 1. Portfolio Filter Logic
+        function filterPorto('category', 'btn') {
+            document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            document.querySelectorAll('.porto-item').forEach(item => {
+                if(category === 'all' || item.classList.contains(category)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            })
+        }
+
+        // 2. Interactive Budget Engine
+        function runEngine() {
+            const type = document.getElementById('calcType').value;
+            const scale = document.getElementById('calcScale').value;
+            const cam = document.getElementById('calcCam').value;
+
+            let price = 25000000;
+            let crew = "6 Personnel";
+            let days = "1 Hari Kerja";
+
+            if(type === 'profile') { price = 35000000; crew = "8 Personnel"; days = "2 Hari Kerja"; }
+            if(type === 'tvc') { price = 55000000; crew = "12 Personnel"; days = "2 Hari Kerja"; }
+            if(type === 'live') { price = 28000000; crew = "7 Personnel"; days = "1 Hari Event (SLA Uptime)"; }
+            if(type === 'reels') { price = 20000000; crew = "4 Personnel"; days = "4x Kedatangan / Bulan"; }
+
+            if(scale === 'big') { price *= 1.6; crew = crew + " + Legal Supervisor"; }
+            if(cam === 'high') { price += 18000000; }
+
+            // Format Currency
+            const formatted = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(price);
+            
+            document.getElementById('resPrice').innerText = formatted;
+            document.getElementById('resCrew').innerText = crew;
+            document.getElementById('resDays').innerText = days;
+
+            // Update WA URL
+            const text = `Halo tim Kinetik Labs, saya mau diskusi proposal untuk kebutuhan [${type.toUpperCase()}] dengan estimasi sistem ${formatted}...`;
+            document.getElementById('waLink').href = `https://wa.me/6281188822299?text=${encodeURIComponent(text)}`;
+        }
+
+        runEngine(); // Trigger on first load
+    </script>
+</body>
+</html>
